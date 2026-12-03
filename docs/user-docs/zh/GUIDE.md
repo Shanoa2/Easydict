@@ -8,7 +8,7 @@ Easydict 是一款 macOS 词典和翻译应用，支持输入翻译、鼠标划�
 - 自动识别输入语言，并提供 52 种可选翻译语言；实际可用范围因服务而异。
 - 输入、鼠标划词、快捷键划词、截图翻译和静默截图 OCR。
 - Apple Vision OCR，并可选用有道 OCR 作为失败回退。
-- Apple、百度、Bing、Google 和有道 TTS。
+- Apple、百度、Bing、Google、有道和 OpenAI 兼容 TTS。
 - 20+ 词典、翻译、AI、本地模型和 CLI 服务，完整清单见[服务总览](./SERVICES.md)。
 - 主窗口、悬浮窗口和迷你窗口可分别选择服务。
 - 查询历史、收藏、导出和清理；AI 结果支持 Markdown 显示。
@@ -110,6 +110,19 @@ Easydict 支持 Apple、百度、Bing、Google 和有道 TTS，默认使用有�
 服务和自动朗读行为，也可以关闭“英语单词优先使用有道”等偏好。
 
 在线 TTS 受网络和上游接口影响；系统 TTS 的声音和语言由 macOS 已安装语音决定。
+
+### OpenAI 兼容 TTS
+
+将默认 TTS 服务设为 **OpenAI 兼容 TTS**，再打开选择器下方的配置页。它可以接入任何实现了 OpenAI
+`/v1/audio/speech` 接口的服务，例如自建的 [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)。
+
+- **API 请求地址**：完整地址，例如 `http://127.0.0.1:8880/v1/audio/speech`。
+- **API Key**：填写后作为 Bearer Token 发送；本地服务通常不需要。
+- **模型**和**音色**：填写服务支持的值，例如 `kokoro` 和 `af_heart`。
+- **语速**和**朗读指令**：可选。朗读指令只对支持的模型生效。
+
+可以用**试听**检查配置，服务返回的错误会显示在下方。生成的音频会被缓存，修改上述任一配置后会重新生成。
+开启“英语单词优先使用有道发音”时，英语单词仍可能由有道朗读。
 
 ## 服务设置
 

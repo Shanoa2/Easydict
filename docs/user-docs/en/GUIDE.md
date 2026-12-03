@@ -9,7 +9,7 @@ local dictionaries, and multiple online or AI services.
   by service.
 - Typed input, mouse selection, selection shortcuts, screenshot translation, and silent OCR.
 - Apple Vision OCR with an optional Youdao OCR fallback.
-- Apple, Baidu, Bing, Google, and Youdao TTS.
+- Apple, Baidu, Bing, Google, Youdao, and OpenAI-compatible TTS.
 - 20+ dictionary, translation, AI, local-model, and CLI services; see the
   [services overview](./SERVICES.md).
 - Separate service selections for the main, floating, and mini windows.
@@ -124,6 +124,21 @@ Youdao first for English words.
 
 Online TTS depends on the network and upstream service. System voices and languages depend on voices
 installed in macOS.
+
+### OpenAI-compatible TTS
+
+Choose **OpenAI-compatible TTS** as the default TTS service, then open its settings below the
+picker. It sends requests to any service that implements the OpenAI `/v1/audio/speech` API, such as
+a self-hosted [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) server.
+
+- **API Endpoint**: the full URL, for example `http://127.0.0.1:8880/v1/audio/speech`.
+- **API Key**: sent as a Bearer token when set; local servers usually do not need one.
+- **Model** and **Voice**: values the service accepts, for example `kokoro` and `af_heart`.
+- **Speed** and **Instructions**: optional. Instructions only reach models that support them.
+
+Use **Preview** to check the configuration; errors from the service appear below it. Generated audio
+is cached, and changing any of these settings creates new audio. While **Prefer Youdao TTS for
+English Words** is on, English words may still be spoken by Youdao.
 
 ## Service settings
 

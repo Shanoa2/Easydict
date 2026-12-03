@@ -102,6 +102,17 @@ final class QueryServiceFactory: NSObject {
         return service
     }
 
+    /// Creates the service that speaks text for the given TTS service type.
+    ///
+    /// TTS-only services are resolved here instead of `serviceRegistrations`,
+    /// so they never appear in query service lists.
+    func ttsService(withTypeId typeId: String) -> QueryService? {
+        if ServiceIdentifier(typeId).serviceType == .openAICompatibleTTS {
+            return OpenAICompatibleTTSService()
+        }
+        return service(withTypeId: typeId)
+    }
+
     func services(fromTypes types: [String]) -> [QueryService] {
         types.compactMap { service(withTypeId: $0) }
     }

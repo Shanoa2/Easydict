@@ -60,6 +60,8 @@ FOUNDATION_EXPORT EZServiceType const EZServiceTypeClaude;
 FOUNDATION_EXPORT EZServiceType const EZServiceTypeCodexCLI;
 FOUNDATION_EXPORT EZServiceType const EZServiceTypeMDict;
 FOUNDATION_EXPORT EZServiceType const EZServiceTypeGitHubCopilot;
+/// Text-to-speech only service; it is not a query service.
+FOUNDATION_EXPORT EZServiceType const EZServiceTypeOpenAICompatibleTTS;
 
 FOUNDATION_EXPORT NSString *const EZQueryTextTypeKey;
 FOUNDATION_EXPORT NSString *const EZIntelligentQueryTextTypeKey;

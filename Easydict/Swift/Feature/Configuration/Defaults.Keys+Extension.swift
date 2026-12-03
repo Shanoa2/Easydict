@@ -83,6 +83,16 @@ extension Defaults.Keys {
         "EZConfiguration_kPreferYoudaoTTSForEnglishWordKey",
         default: true
     )
+    /// OpenAI-compatible TTS settings. Endpoint, model, and voice are required; empty optional fields are omitted.
+    static let openAICompatibleTTSEndpoint = Key<String>("openAICompatibleTTSEndpoint", default: "")
+    static let openAICompatibleTTSAPIKey = Key<String>("openAICompatibleTTSAPIKey", default: "")
+    static let openAICompatibleTTSModel = Key<String>("openAICompatibleTTSModel", default: "")
+    static let openAICompatibleTTSVoice = Key<String>("openAICompatibleTTSVoice", default: "")
+    static let openAICompatibleTTSSpeed = Key<Double>("openAICompatibleTTSSpeed", default: 1.0)
+    static let openAICompatibleTTSInstructions = Key<String>(
+        "openAICompatibleTTSInstructions",
+        default: ""
+    )
     static let showGoogleQuickLink = Key<Bool>("EZConfiguration_kShowGoogleLinkKey", default: true)
     static let showEudicQuickLink = Key<Bool>("EZConfiguration_kShowEudicLinkKey", default: true)
     static let showAppleDictionaryQuickLink = Key<Bool>(

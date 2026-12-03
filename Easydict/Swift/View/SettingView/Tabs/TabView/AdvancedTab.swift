@@ -49,6 +49,18 @@ struct AdvancedTab: View {
                             .tag(option)
                     }
                 }
+                SheetChevronRow {
+                    HStack {
+                        AdvancedTabItemView(
+                            color: .teal,
+                            icon: .speakerWave2Fill,
+                            labelText: "setting.tts_service.options.openai_compatible"
+                        )
+                        Spacer()
+                    }
+                } content: {
+                    OpenAICompatibleTTSSettingsView()
+                }
                 Toggle(isOn: $preferYoudaoTTSForEnglishWord) {
                     AdvancedTabItemView(
                         color: .indigo,
