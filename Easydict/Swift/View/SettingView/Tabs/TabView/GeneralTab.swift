@@ -76,6 +76,8 @@ struct GeneralTab: View {
                 Toggle("auto_query_pasted_text", isOn: $autoQueryPastedText)
                 Toggle("auto_query_when_text_changed", isOn: $autoQueryWhenTextChanged)
                 Toggle("setting.general.voice.auto_play_word_audio", isOn: $autoPlayAudio)
+                Toggle("setting.general.voice.auto_play_english_sentence_audio", isOn: $autoPlayEnglishSentenceAudio)
+                    .disabled(!autoPlayAudio)
                 Picker(
                     "setting.general.voice.english_pronunciation",
                     selection: $pronunciation
@@ -291,6 +293,7 @@ struct GeneralTab: View {
     @Default(.autoQueryPastedText) private var autoQueryPastedText
     @Default(.autoQueryWhenTextChanged) private var autoQueryWhenTextChanged
     @Default(.autoPlayAudio) private var autoPlayAudio
+    @Default(.autoPlayEnglishSentenceAudio) private var autoPlayEnglishSentenceAudio
     @Default(.pronunciation) private var pronunciation
 
     // Auto copy

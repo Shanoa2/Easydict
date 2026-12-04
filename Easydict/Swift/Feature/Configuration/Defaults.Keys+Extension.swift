@@ -43,6 +43,8 @@ extension Defaults.Keys {
     )
     static let clickQuery = Key<Bool>("EZConfiguration_kClickQueryKey", default: false)
     static let autoPlayAudio = Key<Bool>("EZConfiguration_kAutoPlayAudioKey", default: false)
+    /// Extends automatic playback from English words to longer English text.
+    static let autoPlayEnglishSentenceAudio = Key<Bool>("autoPlayEnglishSentenceAudio", default: false)
     static let pronunciation = Key<EnglishPronunciation>(
         "EZConfiguration_kPronunciationKey",
         default: EnglishPronunciation.us
