@@ -24343,6 +24343,52 @@
         }
       }
     },
+    "setting.general.voice.auto_play_english_sentence_audio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also auto play English sentences"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir también automáticamente oraciones en inglés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "英語の文も自動再生"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automaticky prehrať aj anglické vety"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انگریزی جملے بھی خودکار طور پر چلائیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时自动朗读英语句子"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同時自動朗讀英文句子"
+          }
+        }
+      }
+    },
     "setting.general.voice.auto_play_word_audio" : {
       "localizations" : {
         "en" : {

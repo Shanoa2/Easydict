@@ -122,6 +122,9 @@ Easydict supports Apple, Baidu, Bing, Google, and Youdao TTS, with Youdao select
 settings control the service and automatic playback. You can also disable the preference that uses
 Youdao first for English words.
 
+After turning on **Auto play pronunciation after querying English words**, you can also turn on **Also
+auto play English sentences** to play longer English text automatically.
+
 Online TTS depends on the network and upstream service. System voices and languages depend on voices
 installed in macOS.
 

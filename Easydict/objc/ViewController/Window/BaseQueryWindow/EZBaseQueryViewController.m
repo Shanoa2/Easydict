@@ -989,7 +989,7 @@ static BOOL ez_frame_equal_with_tolerance(CGRect lhs, CGRect rhs, CGFloat tolera
     [[EZLocalStorage shared] increaseQueryCount:self.inputText];
 
     // Auto play query text if it is an English word.
-    [self autoPlayEnglishWordAudio];
+    [self autoPlayEnglishAudio];
 }
 
 - (void)queryWithModel:(EZQueryModel *)queryModel service:(EZQueryService *)service {
@@ -2112,19 +2112,21 @@ static BOOL ez_frame_equal_with_tolerance(CGRect lhs, CGRect rhs, CGFloat tolera
     return queryViewHeight;
 }
 
-#pragma mark - Auto play English word
+#pragma mark - Auto play English audio
 
-- (void)autoPlayEnglishWordAudio {
+- (void)autoPlayEnglishAudio {
     if (!self.config.autoPlayAudio) {
         return;
     }
 
-    BOOL isEnglishWord = [self.queryText isEnglishWordWithLanguage:self.queryModel.queryFromLanguage];
-    if (!isEnglishWord) {
+    EZLanguage language = self.queryModel.queryFromLanguage;
+    BOOL isEnglishWord = [self.queryText isEnglishWordWithLanguage:language];
+    BOOL isEnglishText = [language isEqualToString:EZLanguageEnglish];
+    if (!isEnglishWord && !(self.config.autoPlayEnglishSentenceAudio && isEnglishText)) {
         return;
     }
 
-    MMLogInfo(@"Auto play English word audio");
+    MMLogInfo(@"Auto play English audio");
     [self togglePlayQueryText:YES];
 }
 

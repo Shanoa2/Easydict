@@ -84,6 +84,7 @@ class MyConfiguration: NSObject {
     @DefaultsWrapper(.autoQueryPastedText) var autoQueryPastedText: Bool
     @DefaultsWrapper(.autoQueryWhenTextChanged) var autoQueryWhenTextChanged: Bool
     @DefaultsWrapper(.autoPlayAudio) var autoPlayAudio: Bool
+    @DefaultsWrapper(.autoPlayEnglishSentenceAudio) var autoPlayEnglishSentenceAudio: Bool
     @DefaultsWrapper(.pronunciation) var pronunciation: EnglishPronunciation
     @DefaultsWrapper(.preferYoudaoTTSForEnglishWord) var preferYoudaoTTSForEnglishWord: Bool
 
@@ -264,6 +265,14 @@ class MyConfiguration: NSObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 self?.didSetAutoPlayAudio()
+            }
+            .store(in: &cancellables)
+
+        Defaults.publisher(.autoPlayEnglishSentenceAudio, options: [])
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.didSetAutoPlayEnglishSentenceAudio()
             }
             .store(in: &cancellables)
 
@@ -511,6 +520,10 @@ extension MyConfiguration {
 
     fileprivate func didSetAutoPlayAudio() {
         logSettings(["auto_play_word_audio": autoPlayAudio])
+    }
+
+    fileprivate func didSetAutoPlayEnglishSentenceAudio() {
+        logSettings(["auto_play_english_sentence_audio": autoPlayEnglishSentenceAudio])
     }
 
     fileprivate func didSetPronunciation() {
